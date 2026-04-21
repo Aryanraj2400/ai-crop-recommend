@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CropAI — Smart Farming Intelligence</title>
+    <link rel="stylesheet" href="/static/css/global.css">
+    <link rel="stylesheet" href="/static/css/chatbot.css">
+    <style>
+        /* ── Hero ─────────────────────────────────── */
+        .hero {
+            min-height: calc(100vh - 68px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 60px 24px;
+            position: relative;
+        }
+
+        .hero-inner { max-width: 780px; margin: 0 auto; }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 18px;
+            border-radius: 999px;
+            background: rgba(46, 125, 50, 0.1);
+            border: 1px solid rgba(46, 125, 50, 0.25);
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            margin-bottom: 28px;
+            animation: fadeInUp 0.6s ease both;
+        }
+        .eyebrow-dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            animation: pulse-ring 1.5s ease infinite;
+        }
+
+        .hero-title {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 900;
+            font-size: clamp(42px, 7vw, 80px);
+            line-height: 1.08;
+            letter-spacing: -2px;
+            color: var(--text-primary);
+            margin-bottom: 24px;
+            animation: fadeInUp 0.6s 0.1s ease both;
+        }
+        .hero-title .grad {
+            background: linear-gradient(135deg, #2e7d32 0%, #43a047 40%, #66bb6a 70%, #f9a825 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            background-size: 200%;
+            animation: shimmer 4s linear infinite, fadeInUp 0.6s 0.1s ease both;
+        }
+
+        .hero-sub {
+            font-size: clamp(16px, 2.5vw, 20px);
+            color: var(--text-muted);
+            line-height: 1.7;
+            max-width: 560px;
+            margin: 0 auto 44px;
+            animation: fadeInUp 0.6s 0.2s ease both;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 0.6s 0.3s ease both;
+        }
+
+        .cta-primary {
+            padding: 16px 36px;
+            font-size: 17px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2e7d32, #66bb6a);
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 6px 30px rgba(46, 125, 50, 0.45);
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .cta-primary:hover::before { opacity: 1; }
+        .cta-primary:hover {
+            transform: translateY(-4px) scale(1.04);
+            box-shadow: 0 12px 40px rgba(46, 125, 50, 0.55);
+            color: white;
+        }
+
+        .cta-secondary {
+            padding: 15px 32px;
+            font-size: 16px;
+            border-radius: 999px;
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+            color: var(--text-primary);
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            border: 2px solid var(--border-strong);
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cta-secondary:hover {
+            transform: translateY(-3px);
+            background: var(--accent-glow);
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        /* ── Floating Illustration ─────────────── */
+        .hero-illustration {
+            margin-top: 60px;
+            animation: fadeInUp 0.6s 0.4s ease both;
+        }
+
+        .farm-scene {
+            width: 100%;
+            max-width: 580px;
+            margin: 0 auto;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 36px;
+            box-shadow: var(--shadow-lg);
+            animation: floatY 4s ease-in-out infinite;
+            text-align: left;
+        }
+
+        .scene-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 24px;
+        }
+        .scene-dots { display: flex; gap: 6px; }
+        .scene-dot { width: 10px;height: 10px;border-radius: 50%; }
+        .scene-dot:nth-child(1){background:#ff5f57;}
+        .scene-dot:nth-child(2){background:#ffbd2e;}
+        .scene-dot:nth-child(3){background:#28c840;}
+
+        .mini-crops { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 20px; }
+        .mini-crop-card {
+            background: linear-gradient(135deg, var(--bg-secondary), var(--bg-primary));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 14px 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition-bounce);
+        }
+        .mini-crop-card:hover { transform: scale(1.06); border-color: var(--accent-primary); background: var(--accent-glow); }
+        .mini-crop-card .crop-emoji { font-size: 28px; }
+        .mini-crop-card .crop-label { font-size: 11px; font-weight: 600; color: var(--text-secondary); margin-top: 6px; }
+        .mini-crop-card .crop-score {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--accent-primary);
+            margin-top: 3px;
+        }
+
+        .ai-bar-label { font-size: 12px; font-weight: 600; color: var(--text-muted); margin-bottom: 8px; }
+        .ai-bar-wrap { height: 8px; background: var(--bg-secondary); border-radius: 4px; overflow: hidden; margin-bottom: 10px; }
+        .ai-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            background: linear-gradient(90deg, #2e7d32, #66bb6a, #f9a825);
+            background-size: 200%;
+            animation: shimmer 2s linear infinite;
+        }
+
+        /* ── Stats Strip ──────────────────────── */
+        .stats-strip {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            padding: 40px 24px;
+            flex-wrap: wrap;
+        }
+        .stat-item { text-align: center; animation: fadeInUp 0.6s ease both; }
+        .stat-num {
+            font-family: 'Poppins', sans-serif;
+            font-weight: 800;
+            font-size: 38px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; font-weight: 500; }
+
+        /* ── Feature Cards ────────────────────── */
+        .features {
+            padding: 80px 24px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        .features-header { text-align: center; margin-bottom: 56px; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 24px;
+        }
+
+        .feat-card {
+            padding: 36px 30px;
+            background: var(--bg-card);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-bounce);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+        .feat-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            border-radius: 3px 3px 0 0;
+            background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+        .feat-card:hover::before { transform: scaleX(1); }
+        .feat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-lg), 0 0 0 1px var(--border-strong);
+        }
+
+        .feat-icon {
+            width: 56px; height: 56px;
+            border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+        .feat-icon.green  { background: rgba(46, 125, 50, 0.12); border: 1px solid rgba(46, 125, 50, 0.2); }
+        .feat-icon.blue   { background: rgba(33, 150, 243, 0.1); border: 1px solid rgba(33, 150, 243, 0.2); }
+        .feat-icon.orange { background: rgba(249, 168, 37, 0.12); border: 1px solid rgba(249, 168, 37, 0.2); }
+        .feat-icon.purple { background: rgba(156, 39, 176, 0.1); border: 1px solid rgba(156, 39, 176, 0.2); }
+        .feat-icon.teal   { background: rgba(0, 150, 136, 0.1); border: 1px solid rgba(0, 150, 136, 0.2); }
+        .feat-icon.red    { background: rgba(229, 57, 53, 0.08); border: 1px solid rgba(229, 57, 53, 0.2); }
+
+        .feat-title { font-family: 'Poppins', sans-serif; font-weight: 700; font-size: 18px; color: var(--text-primary); margin-bottom: 10px; }
+        .feat-desc { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+        .feat-arrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-top: 18px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--accent-primary);
+            text-decoration: none;
+            opacity: 0;
+            transform: translateX(-6px);
+            transition: var(--transition);
+        }
+        .feat-card:hover .feat-arrow { opacity: 1; transform: translateX(0); }
+
+        /* ── Footer ──────────────────────────── */
+        .g-footer {
+            padding: 40px 24px;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            border-top: 1px solid var(--border);
+            background: var(--bg-glass);
+            backdrop-filter: blur(12px);
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body>
+<div class="particle-bg">
+    <span class="leaf">🌿</span><span class="leaf">🌱</span><span class="leaf">🍃</span>
+    <span class="leaf">🌾</span><span class="leaf">🌿</span><span class="leaf">🍃</span>
+    <span class="leaf">🌱</span><span class="leaf">🌾</span>
+</div>
+
+<!-- ── Navbar ──────────────────────────── -->
+<nav class="g-nav">
+    <button class="g-nav-toggle" id="navToggle">
+        <span></span><span></span><span></span>
+    </button>
+    <a href="/" class="g-nav-logo">
+        <div class="logo-icon">🌱</div>
+        CropAI
+    </a>
+    <div class="g-nav-links" id="navLinks">
+        <a href="/" class="active">Home</a>
+        <a href="/services.html">Services</a>
+        <a href="/about-us.html">About</a>
+    </div>
+    <div class="g-nav-actions">
+        <div class="g-theme-toggle" id="themeToggle" onclick="toggleTheme()" title="Toggle dark mode"></div>
+        <div id="authStatus"></div>
+    </div>
+</nav>
+
+<div class="g-page">
+
+    <!-- ── Hero ──────────────────────── -->
+    <section class="hero">
+        <div class="hero-inner">
+            <div class="hero-eyebrow">
+                <div class="eyebrow-dot"></div>
+                AI-Powered · Multi-lingual · Precision Agriculture
+            </div>
+            <h1 class="hero-title">
+                Grow Smarter<br>with <span class="grad">CropAI</span>
+            </h1>
+            <p class="hero-sub">
+                Get intelligent, data-driven crop recommendations based on your soil type, climate, season, and location. Maximize your yield with the power of AI.
+            </p>
+            <div class="hero-cta">
+                <a href="/crop-recommendation.html" class="cta-primary">
+                    <span>🌾</span> Start Crop Prediction
+                </a>
+                <a href="/services.html" class="cta-secondary">
+                    <span>🔍</span> Explore Services
+                </a>
+            </div>
+
+            <!-- Animated Demo Card -->
+            <div class="hero-illustration">
+                <div class="farm-scene">
+                    <div class="scene-header">
+                        <div class="scene-dots">
+                            <div class="scene-dot"></div>
+                            <div class="scene-dot"></div>
+                            <div class="scene-dot"></div>
+                        </div>
+                        <span class="g-badge">🤖 AI Analysis Complete</span>
+                    </div>
+                    <div class="mini-crops">
+                        <div class="mini-crop-card">
+                            
+                            <div class="crop-label">Wheat</div>
+                            <div class="crop-score">96%</div>
+                        </div>
+                        <div class="mini-crop-card">
+                            
+                            <div class="crop-label">Maize</div>
+                            <div class="crop-score">84%</div>
+                        </div>
+                        <div class="mini-crop-card">
+                            
+                            <div class="crop-label">Rice</div>
+                            <div class="crop-score">78%</div>
+                        </div>
+                        <div class="mini-crop-card">
+                            
+                            <div class="crop-label">Groundnut</div>
+                            <div class="crop-score">71%</div>
+                        </div>
+                    </div>
+                    <div class="ai-bar-label">🧠 Model Confidence</div>
+                    <div class="ai-bar-wrap"><div class="ai-bar-fill" style="width:96%"></div></div>
+                    <div class="ai-bar-label">📍 Soil Suitability</div>
+                    <div class="ai-bar-wrap"><div class="ai-bar-fill" style="width:88%"></div></div>
+                    <div class="ai-bar-label">🌦️ Climate Match</div>
+                    <div class="ai-bar-wrap"><div class="ai-bar-fill" style="width:91%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ── Stats ──────────────────────── -->
+    <div class="divider"></div>
+    <div class="stats-strip">
+        <div class="stat-item reveal">
+            <div class="stat-num">10+</div>
+            <div class="stat-label">Crop Varieties Analysed</div>
+        </div>
+        <div class="stat-item reveal" style="animation-delay:.1s">
+            <div class="stat-num">98%</div>
+            <div class="stat-label">Prediction Accuracy</div>
+        </div>
+        <div class="stat-item reveal" style="animation-delay:.2s">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Languages Supported</div>
+        </div>
+        <div class="stat-item reveal" style="animation-delay:.3s">
+            <div class="stat-num">AI</div>
+            <div class="stat-label">Gemini-Powered Chat</div>
+        </div>
+    </div>
+    <div class="divider"></div>
+
+    <!-- ── Features ──────────────────── -->
+    <section class="features">
+        <div class="features-header reveal">
+            <p class="g-badge" style="margin-bottom:16px">🌟 Everything you need</p>
+            <h2 class="g-section-title">Intelligent Farming<br>in One Platform</h2>
+            <p class="g-section-sub">From soil analysis to disease detection, we have all the AI tools modern farmers need.</p>
+        </div>
+        <div class="features-grid">
+            <div class="feat-card reveal">
+                <div class="feat-icon green">🌾</div>
+                <div class="feat-title">Crop Recommendation</div>
+                <div class="feat-desc">AI-powered crop suitability matching based on soil type, season, rainfall, and your field location.</div>
+                <a href="/crop-recommendation.html" class="feat-arrow">Start Analysis →</a>
+            </div>
+            <div class="feat-card reveal" style="animation-delay:.05s">
+                <div class="feat-icon blue">🌤️</div>
+                <div class="feat-title">Weather Insights</div>
+                <div class="feat-desc">Real-time weather forecasts and AI-driven impact analysis for your crops and planting schedule.</div>
+                <a href="/weather-insight.html" class="feat-arrow">View Weather →</a>
+            </div>
+            <div class="feat-card reveal" style="animation-delay:.1s">
+                <div class="feat-icon orange">🔬</div>
+                <div class="feat-title">Soil Health Report</div>
+                <div class="feat-desc">Generate detailed soil health reports with nutrient analysis, pH levels and remediation advice.</div>
+                <a href="/soil-report.html" class="feat-arrow">Analyse Soil →</a>
+            </div>
+            <div class="feat-card reveal" style="animation-delay:.15s">
+                <div class="feat-icon red">🐛</div>
+                <div class="feat-title">Pest & Disease Detection</div>
+                <div class="feat-desc">Upload a photo of your crop to instantly detect diseases and get AI treatment recommendations.</div>
+                <a href="/pest-disease.html" class="feat-arrow">Detect Disease →</a>
+            </div>
+            <div class="feat-card reveal" style="animation-delay:.2s">
+                <div class="feat-icon teal">📈</div>
+                <div class="feat-title">Yield Prediction</div>
+                <div class="feat-desc">Predict expected harvest yields using historical data, weather forecasts, and expert AI models.</div>
+                <a href="/yield-prediction.html" class="feat-arrow">Predict Yield →</a>
+            </div>
+            <div class="feat-card reveal" style="animation-delay:.25s">
+                <div class="feat-icon purple">💬</div>
+                <div class="feat-title">AI Farming Chat</div>
+                <div class="feat-desc">Ask questions in English, Hindi, or Punjabi. Our AI assistant responds in your preferred language.</div>
+                <a href="#" class="feat-arrow" onclick="document.getElementById('chatbotBtn')?.click()">Open Chat →</a>
+            </div>
+        </div>
+    </section>
+
+</div>
+
+<footer class="g-footer">
+    <p>🌱 <strong>CropAI</strong> — Intelligent Farming for a Sustainable Future &nbsp;·&nbsp; Built with 💚 for farmers</p>
+</footer>
+
+    <script src="/static/js/navbar.js"></script>
+    <script src="/static/js/chatbot.js"></script>
+    <script src="/static/js/auth.js"></script>
+</body>
+</html>
