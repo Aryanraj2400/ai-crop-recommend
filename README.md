@@ -1,4 +1,4 @@
-# 🌾 AI Crop Recommendation & Farmer Assistant
+# 🌾 AI-Based Integrated Agricultural Support & Crop Recommendation System
 
 ![CropAI Banner](static/images/banner.png)
 
